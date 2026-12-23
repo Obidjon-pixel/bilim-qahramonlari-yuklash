@@ -1,0 +1,22 @@
+name: Yangi versiyani chiqarish
+on:
+  push:
+    branches: [incoming]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fayllarni tekshirib, reliz ochish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          test "$(jq -r .android.sha256 version.json)" = "$(sha256sum < BilimQahramonlari.apk | cut -d' ' -f1)"
+          test "$(jq -r .windows.sha256 version.json)" = "$(sha256sum < BilimQahramonlari-Setup.exe | cut -d' ' -f1)"
+          build=$(jq -r .build version.json)
+          gh release create "v$build" BilimQahramonlari.apk BilimQahramonlari-Setup.exe version.json \
+            --repo "$REPO" --target main --latest --title "Versiya $build" \
+            --notes "Telefon: BilimQahramonlari.apk. Kompyuter: BilimQahramonlari-Setup.exe. O'rnatilgan ilova o'zi yangilanadi."
