@@ -1,0 +1,11 @@
+{
+  "build": 67,
+  "android": {
+    "url": "https://github.com/Obidjon-pixel/bilim-qahramonlari-yuklash/releases/download/v67/BilimQahramonlari.apk",
+    "sha256": "aa67e0a89e8e86053b8b12c8c3fcaf2d40d480123b9f7b941e2cb8c4edfa8d6d"
+  },
+  "windows": {
+    "url": "https://github.com/Obidjon-pixel/bilim-qahramonlari-yuklash/releases/download/v67/BilimQahramonlari-Setup.exe",
+    "sha256": "9a5939adfc248914b6a7f882bfea5c1381d02764eadbbc6c922c472f09b65c19"
+  }
+}
